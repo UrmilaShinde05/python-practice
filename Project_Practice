@@ -1,0 +1,72 @@
+import csv
+import os
+
+CSV_FILE = "transactions.csv" # notebook ahe for record )
+
+FIELDNAMES = [
+    "txn_id",        # serial number: 1, 2, 3 ...
+    "date",          # the day, written like 2026-11-27
+    "type",          # "received" = money came in, "expense" = money went out
+    "amount",        # how much money
+    "category",      # what kind of expense (Food, Travel ...)
+    "purpose",       # why we spent it (write the vendor name here if needed)
+    "meeting_name",  # meeting name (can be empty)
+    "paid_by",       # which employee handled the money
+    "payment_mode",  # how it was paid (Cash, UPI ...)
+    "bill_ref",      # bill number or screenshot name (can be empty)
+]
+
+
+def ask_amount():
+    # JOB: Ask for an amount. Only accept a number bigger than 0.
+
+    # "while True" = keep repeating, until we "return" a good answer
+    while True:
+        text = input("Amount (Rs): ")
+
+        # "try" = try this; if it breaks, jump to "except" (a safety net)
+        try:
+            amount = float(text)       # "450" -> 450.0 (breaks if text is "abc")
+
+            if amount > 0:
+                return amount          # good answer -> give it back, loop stops
+            else:
+                print("Amount must be more than 0. Try again.")
+
+        except ValueError:
+            # We land here if the user typed letters, like "abc" or "500rs"
+            print("Please type numbers only, like 450. Try again.")
+
+
+
+def load_transactions(person):
+
+    transcations = []
+
+    if os.path.exists(CSV_FILE):
+
+        with open(CSV_FILE, "r") as file:
+        
+            reader =  csv.Dictreader(file)
+
+        for row in reader:
+
+            row ["amount"] = float (row["amount"])
+            transcations.append(row)
+
+    return transcations
+
+
+      # 2. Show the wallet box at the top
+    new_func(person) 
+
+def new_func(person):
+    print()
+    print(f"========== WALLET: {person} ==========")
+    print(f"Money received :  Rs {received:.2f}")
+    print(f"Money spent    :  Rs {spent:.2f}")
+    print(f"Balance        :  Rs {received - spent:.2f}")
+    print("=" * 40)
+
+
+

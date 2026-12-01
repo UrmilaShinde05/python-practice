@@ -1,0 +1,27 @@
+
+ # Collect subject scores
+math_score    = float(input("Enter your Maths score: "))
+english_score = float(input("Enter your English score: "))
+science_score = float(input("Enter your Science score: "))
+history_score = float(input("Enter your History score: "))
+
+ # Display the entered scores
+print(f"Your Maths Score: {math_score}")
+print(f"Your English Score: {english_score}")
+print(f"Your Science Score: {science_score}")
+print(f"Your History Score: {history_score}")
+
+ # Calculate the total, average, and GPA
+total = math_score + english_score + science_score + history_score
+Number_of_Subject = 4
+average = total / Number_of_Subject
+gpa = (average/ 100) * 4.0
+ 
+ 
+
+ # Display the results
+ 
+print(f"\nTotal score:        {total}")
+print(f"Number of subjects: {Number_of_Subject}")
+print(f"Average score:      {average}")
+print(f"\nStudent GPA:        {round(gpa, 2)} / 4.0")
