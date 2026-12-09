@@ -210,3 +210,11 @@ while current_slot < 5:
 print("Inventory scan complete!")
 
 #_________________________________________________________________________________
+
+"""for i in range(1, 4):
+    print(i * 10)"""
+
+for n in range(3):
+    if n == 1:
+        pass
+    print(n)

@@ -1,4 +1,5 @@
 import csv
+from gettext import translation
 import os
 
 CSV_FILE = "transactions.csv" # notebook ahe for record )
@@ -39,34 +40,50 @@ def ask_amount():
 
 
 
-def load_transactions(person):
-
-    transcations = []
+#intended to read existing transactions from the CSV file.
+def load_transactions():
+    transactions = []
 
     if os.path.exists(CSV_FILE):
+        with open(CSV_FILE, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
 
-        with open(CSV_FILE, "r") as file:
-        
-            reader =  csv.Dictreader(file)
+            for row in reader:
+                row["amount"] = float(row["amount"])
+                transactions.append(row)
 
-        for row in reader:
-
-            row ["amount"] = float (row["amount"])
-            transcations.append(row)
-
-    return transcations
+    return transactions
 
 
-      # 2. Show the wallet box at the top
-    new_func(person) 
 
-def new_func(person):
+def show_wallet(person, received, spent):
+
     print()
     print(f"========== WALLET: {person} ==========")
     print(f"Money received :  Rs {received:.2f}")
     print(f"Money spent    :  Rs {spent:.2f}")
     print(f"Balance        :  Rs {received - spent:.2f}")
     print("=" * 40)
+
+transactions = load_transactions()
+
+received = sum(
+    float(row["amount"])
+    for row in transactions
+    if row["type"] == "received"
+)
+
+spent = sum(
+    float(row["amount"])
+    for row in transactions
+    if row["type"] == "expense"
+)
+
+show_wallet("Aarav", received, spent)
+
+
+
+
 
 
 

@@ -187,11 +187,23 @@ print(check_age("200"))"""
 
 #______________________________________________________________________________________
 
+def double(n):
+    return n * 2
 
-
-
-
+print(double(5))
+print(double(double(3)))
     
+#_____________________________________________________________________________________
 
+#Write a function is_even(n) that returns True if n is even and False if it isn't.
+
+def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+is_even(4)  # Returns True
+is_even(7)  # Returns False
 
 
